@@ -70,6 +70,17 @@ public class HelloController {
         return row;
     }
 
+    public void flipOnOff(int upravenyIndex){
+        boolean onOff = !buttonsOnOff.get(upravenyIndex);
+        buttonsOnOff.set(upravenyIndex, onOff);
+
+        if (onOff) {
+            buttons.get(upravenyIndex).setStyle("-fx-base: #1aff00;");
+        } else {
+            buttons.get(upravenyIndex).setStyle("-fx-base: #204700;");
+        }
+    }
+
     @FXML
     protected void onLightButtonClick(int index) {
         int currentRow = checkRow(index);
@@ -77,24 +88,16 @@ public class HelloController {
 
         //uprostřed
         if(buttonsOnOff.get(index).equals(false)) {
-            buttons.get(index).setStyle("-fx-base: #1aff00;");
-            buttonsOnOff.set(index, true);
+            flipOnOff(index);
         }else{
-            buttons.get(index).setStyle("-fx-base: #204700;");
-            buttonsOnOff.set(index, false);
+            flipOnOff(index);
         }
 
         //nalevo
         int indexNalevo = index-1;
         requiredRow = checkRow(indexNalevo);
         if(indexNalevo>=0 && currentRow==requiredRow){
-            if(buttonsOnOff.get(indexNalevo).equals(false)) {
-                buttons.get(indexNalevo).setStyle("-fx-base: #1aff00;");
-                buttonsOnOff.set(indexNalevo, true);
-            }else{
-                buttons.get(indexNalevo).setStyle("-fx-base: #204700;");
-                buttonsOnOff.set(indexNalevo, false);
-            }
+            flipOnOff(indexNalevo);
         }
 
 
@@ -102,39 +105,21 @@ public class HelloController {
         int indexNapravo = index+1;
         requiredRow = checkRow(indexNapravo);
         if(indexNapravo<=8 && currentRow==requiredRow){
-            if(buttonsOnOff.get(indexNapravo).equals(false)) {
-                buttons.get(indexNapravo).setStyle("-fx-base: #1aff00;");
-                buttonsOnOff.set(indexNapravo, true);
-            }else{
-                buttons.get(indexNapravo).setStyle("-fx-base: #204700;");
-                buttonsOnOff.set(indexNapravo, false);
-            }
+            flipOnOff(indexNapravo);
         }
 
 
         //nahoře - POZOR - index se může měnit
         int indexNahore = index - 3;
         if(indexNahore>=0){
-            if(buttonsOnOff.get(indexNahore).equals(false)) {
-                buttons.get(indexNahore).setStyle("-fx-base: #1aff00;");
-                buttonsOnOff.set(indexNahore, true);
-            }else{
-                buttons.get(indexNahore).setStyle("-fx-base: #204700;");
-                buttonsOnOff.set(indexNahore, false);
-            }
+            flipOnOff(indexNahore);
         }
 
 
         //dole - POZOR - index se může měnit
         int indexDole = index + 3;
         if(indexDole<=8){
-            if(buttonsOnOff.get(indexDole).equals(false)) {
-                buttons.get(indexDole).setStyle("-fx-base: #1aff00;");
-                buttonsOnOff.set(indexDole, true);
-            }else{
-                buttons.get(indexDole).setStyle("-fx-base: #204700;");
-                buttonsOnOff.set(indexDole, false);
-            }
+            flipOnOff(indexDole);
         }
 
 
